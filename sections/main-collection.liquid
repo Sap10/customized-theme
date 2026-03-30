@@ -1,0 +1,33 @@
+<style>
+    .product-container {
+        padding: 20px;
+    }
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+    .product-item {
+        text-align: center;
+    }
+    .product-item img {
+        max-width: 100%;
+        height: auto;
+    }
+</style>
+
+<div class="product-container">
+    <h1>{{ collection.title }}</h1>
+
+    <div class="product-grid">
+        {% for product in collection.products %}
+            <div class="product-item">
+                <a href="{{ product.url }}">
+                    <img src="{{ product.featured_image | img_url: 'medium' }}" alt="{{ product.title }}">
+                    <h2>{{ product.title }}</h2>
+                    <p>{{ product.price | money }}</p>
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+</div>

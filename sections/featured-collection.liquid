@@ -1,0 +1,63 @@
+
+
+<section>
+    <h2>{{ section.settings.collection.title }}</h2>
+    <div class="products-grid">
+        {% for product in section.settings.collection.products limit: section.settings.products_to_show %}
+            <div class="product-card">
+                <img src="{{ product.featured_image | image_url: width: 300 }}" alt="{{ product.title }}">
+                <h3>{{ product.title }}</h3>
+                <p class="price">{{ product.price | money }}</p>
+                <a href="{{ product.url }}">View Product</a>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<style>
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+    }
+    
+    .product-card {
+        border: 1px solid #ddd;
+        padding: 15px;
+        text-align: center;
+    }
+    
+    .product-card img {
+        width: 100%;
+        height: auto;
+    }
+</style>
+
+{% schema %}
+{
+    "name": "Featured Collection",
+    "settings": [
+        {
+            "type": "collection",
+            "id": "collection",
+            "label": "Collection"
+        },
+        {
+            "type": "range",
+            "id": "products_to_show",
+            "min": 1,
+            "max": 12,
+            "step": 1,
+            "label": "Number of products to show",
+            "default": 4
+        }
+    ],
+    "presets": [
+        {
+            "name": "Featured Collection",
+            "category": "General"
+        }
+    ]
+}
+{% endschema %}

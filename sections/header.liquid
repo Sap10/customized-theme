@@ -1,0 +1,134 @@
+<header class="header">
+    <div class="header-container">
+        <div class="logo">
+            <a href="{{ shop.url }}">
+                {% if shop.brand.logo %}
+                    <img src="{{ shop.brand.logo.src | image_url: width: 200 }}" alt="{{ shop.brand.name }}" class="logo-image">
+                {% else %}
+                    <span class="logo-text">{{ shop.name }}</span>
+                {% endif %}
+            </a>
+        </div>
+        
+        <nav class="navigation">
+            <ul class="nav-menu">
+                {% for link in linklists.main-menu.links %}
+                    <li class="nav-item">
+                        <a href="{{ link.url }}" class="nav-link">{{ link.title }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </nav>
+        
+        <div class="header-right">
+            <a href="{{ routes.cart_url }}" class="cart-icon">
+                <span>Cart</span>
+                <span class="cart-count">{{ cart.item_count }}</span>
+            </a>
+            <a href="/account" class="account-icon">Account</a>
+        </div>
+    </div>
+</header>
+
+<style>
+    .header {
+        background-color: #fff;
+        border-bottom: 1px solid #e0e0e0;
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .header-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+
+    .logo a {
+        text-decoration: none;
+        color: #000;
+    }
+
+    .logo-image {
+        max-height: 50px;
+        width: auto;
+    }
+
+    .logo-text {
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+
+    .navigation {
+        flex: 1;
+        margin-left: 3rem;
+    }
+
+    .nav-menu {
+        display: flex;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        gap: 2rem;
+    }
+
+    .nav-link {
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+        transition: color 0.3s;
+    }
+
+    .nav-link:hover {
+        color: #000;
+    }
+
+    .header-right {
+        display: flex;
+        gap: 1.5rem;
+        align-items: center;
+    }
+
+    .cart-icon,
+    .account-icon {
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+        position: relative;
+        transition: color 0.3s;
+    }
+
+    .cart-icon:hover,
+    .account-icon:hover {
+        color: #000;
+    }
+
+    .cart-count {
+        background-color: #ff0000;
+        color: #fff;
+        border-radius: 50%;
+        padding: 0.2rem 0.5rem;
+        font-size: 0.75rem;
+        margin-left: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+        .header-container {
+            flex-wrap: wrap;
+        }
+
+        .nav-menu {
+            gap: 1rem;
+            margin-left: 1rem;
+        }
+
+        .logo-image {
+            max-height: 40px;
+        }
+    }
+</style>

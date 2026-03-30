@@ -1,0 +1,162 @@
+{% style %}
+    .hero-section {
+        height: {{ section.settings.hero_height }}px;
+        background-image: url('{{ section.settings.hero_image | image_url: width: 1500 }}');
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: {{ section.settings.text_alignment }};
+        text-align: {{ section.settings.text_alignment }};
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 600px;
+        padding: 40px;
+        color: {{ section.settings.text_color }};
+    }
+
+    .hero-title {
+        font-size: 48px;
+        font-weight: bold;
+        margin-bottom: 16px;
+        line-height: 1.2;
+    }
+
+    .hero-subtitle {
+        font-size: 20px;
+        margin-bottom: 32px;
+        opacity: 0.95;
+    }
+
+    .hero-button {
+        display: inline-block;
+        padding: 14px 32px;
+        background: {{ section.settings.text_color }};
+        color: #000;
+        text-decoration: none;
+        border-radius: 4px;
+        font-weight: 600;
+        transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .hero-button:hover {
+        transform: translateY(-2px);
+        opacity: 0.9;
+    }
+
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 32px;
+        }
+        .hero-subtitle {
+            font-size: 16px;
+        }
+        .hero-content {
+            padding: 20px;
+        }
+    }
+{% endstyle %}
+
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">{{ section.settings.hero_title }}</h1>
+        <p class="hero-subtitle">{{ section.settings.hero_subtitle }}</p>
+        {% if section.settings.button_link %}
+            <a href="{{ section.settings.button_link }}" class="hero-button">
+                {{ section.settings.button_text }}
+            </a>
+        {% endif %}
+    </div>
+</div>
+
+{% schema %}
+{
+    "name": "Hero",
+    "settings": [
+        {
+            "type": "image_picker",
+            "id": "hero_image",
+            "label": "Background Image"
+        },
+        {
+            "type": "text",
+            "id": "hero_title",
+            "label": "Title",
+            "default": "Summer Collection"
+        },
+        {
+            "type": "text",
+            "id": "hero_subtitle",
+            "label": "Subtitle",
+            "default": "Discover our latest trends"
+        },
+        {
+            "type": "text",
+            "id": "button_text",
+            "label": "Button Text",
+            "default": "Shop Now"
+        },
+        {
+            "type": "url",
+            "id": "button_link",
+            "label": "Button Link"
+        },
+        {
+            "type": "color",
+            "id": "text_color",
+            "label": "Text Color",
+            "default": "#ffffff"
+        },
+        {
+            "type": "select",
+            "id": "text_alignment",
+            "label": "Text Alignment",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                }
+            ],
+            "default": "center"
+        },
+        {
+            "type": "range",
+            "id": "hero_height",
+            "label": "Height (px)",
+            "min": 300,
+            "max": 800,
+            "step": 50,
+            "default": 500
+        }
+    ],
+    "presets": [
+        {
+            "name": "Hero",
+            "category": "General"
+        }
+    ]
+}
+{% endschema %}

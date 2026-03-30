@@ -1,0 +1,172 @@
+<div class="product-container">
+    <div class="product-image">
+        <img src="{{product.featured_image | image_url: width: 400}}" alt="Product Image">
+    </div>
+    
+    <div class="product-details">
+        <h1 class="product-title">{{product.title}}</h1>
+        
+        <div class="product-price">
+            <span class="price">{{product.price | money}}</span>
+        </div>
+        
+        <p class="product-description">
+           {{product.description}}
+        </p>
+        
+        <div class="product-options">
+            <label for="quantity">Quantity:</label>
+            <input type="number" id="quantity" name="quantity" value="1" min="1">
+        </div>
+
+
+        {% assign original_price = product.price | money_without_currency %}
+        {% assign divide_by = section.settings.divide_by %}
+        {% assign discount = section.settings.custom_discount %}
+
+        {% assign divided_price = product.price | divided_by: divide_by %}
+        {% assign discount_amount = divided_price | times: discount | divided_by: 100 %}
+        {% assign final_price = divided_price | minus: discount_amount %}
+
+{% if section.settings.enable_custom_price %}
+  <div class="custom-price">
+    <span class="price">
+      {{ final_price | money }}
+    </span>
+
+    {% if section.settings.custom_text != blank %}
+      <span class="custom-text">
+        {{ section.settings.custom_text }}
+      </span>
+    {% endif %}
+  </div>
+{% else %}
+  {{ product.price | money }}
+{% endif %}
+
+
+        {% form 'product', product %}
+            <input type="hidden" name="id" value="{{product.selected_or_first_available_variant.id}}">
+            <button class="add-to-cart-btn">Add to Cart</button>
+        {% endform %}
+    </div>
+</div>
+
+<style>
+    .product-container {
+        display: flex;
+        gap: 40px;
+        padding: 20px;
+        max-width: 1000px;
+        margin: 0 auto;
+}
+    
+    .product-image {
+        flex: 1;
+}
+    
+    .product-image img {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+}
+    
+    .product-details {
+        flex: 1;
+}
+    
+    .product-title {
+        font-size: 32px;
+        margin: 0 0 15px 0;
+        color: #333;
+}
+    
+    .product-price {
+        margin: 15px 0;
+}
+    
+    .price {
+        font-size: 24px;
+        font-weight: bold;
+        color: #e74c3c;
+}
+    
+    .product-description {
+        color: #666;
+        line-height: 1.6;
+        margin: 20px 0;
+}
+    
+    .product-options {
+        margin: 20px 0;
+}
+    
+    .product-options label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+}
+    
+    .product-options input {
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        width: 80px;
+}
+    
+    .add-to-cart-btn {
+        background-color: #2c3e50;
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: background-color 0.3s;
+}
+    
+    .add-to-cart-btn:hover {
+        background-color: #34495e;
+}
+</style>
+
+{% schema %}
+{
+    "name": "Main Product",
+    "settings": [
+        {
+            "type": "checkbox",
+            "id": "enable_custom_price",
+            "label": "Enable custom price calculation",
+            "default": true
+        },
+        {
+            "type": "number",
+            "id": "divide_by",
+            "label": "Divide price by",
+            "default": 30
+        },
+        {
+            "type": "range",
+            "id": "custom_discount",
+            "label": "Custom discount (%)",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "default": 0
+        },
+        {
+            "type": "text",
+            "id": "custom_text",
+            "label": "Custom text",
+            "default": "Per Day Price"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Main Product"
+        }
+    ]
+}
+{% endschema %}

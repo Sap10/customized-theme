@@ -1,0 +1,135 @@
+{% comment %}
+Footer with blocks (menu + newsletter)
+{% endcomment %}
+
+<footer class="custom-footer">
+    <div class="footer-wrapper">
+        {% for block in section.blocks %}
+            {% case block.type %}
+            {% when 'menu' %}
+                <div class="footer-left">
+                    <ul>
+                        {% assign menu = linklists[block.settings.linklist] %}
+                        {% if menu %}
+                            {% for link in menu.links %}
+                                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                            {% endfor %}
+                        {% else %}
+                            {% for link in linklists.footer.links %}
+                                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                            {% endfor %}
+                        {% endif %}
+                    </ul>
+                </div>
+
+            {% when 'newsletter' %}
+                <div class="footer-right">
+                    <h3>{{ block.settings.heading }}</h3>
+                    <form method="post" action="/contact#contact_form" accept-charset="UTF-8">
+                        <input type="hidden" name="form_type" value="customer">
+                        <input type="hidden" name="utf8" value="✓">
+                        <input
+                            type="email"
+                            name="contact[email]"
+                            placeholder="{{ block.settings.placeholder }}"
+                            required
+                        >
+                        <button type="submit">{{ block.settings.button_text }}</button>
+                    </form>
+                </div>
+            {% endcase %}
+        {% endfor %}
+    </div>
+</footer>
+
+<style>
+.custom-footer {
+    padding: 40px 20px;
+    background: #f5f5f5;
+}
+.footer-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.footer-left,
+.footer-right {
+    width: 48%;
+    min-width: 250px;
+}
+.footer-left ul {
+    list-style: none;
+    padding: 0;
+}
+.footer-left a {
+    text-decoration: none;
+}
+.footer-right input {
+    padding: 10px;
+    width: 70%;
+}
+.footer-right button {
+    padding: 10px 15px;
+}
+</style>
+
+{% schema %}
+{
+    "name": "Custom Footer Two Column",
+    "settings": [],
+    "blocks": [
+        {
+            "type": "menu",
+            "name": "Menu",
+            "settings": [
+                {
+                    "id": "linklist",
+                    "type": "link_list",
+                    "label": "Menu"
+                }
+            ]
+        },
+        {
+            "type": "newsletter",
+            "name": "Newsletter",
+            "settings": [
+                {
+                    "id": "heading",
+                    "type": "text",
+                    "label": "Heading",
+                    "default": "Subscribe"
+                },
+                {
+                    "id": "placeholder",
+                    "type": "text",
+                    "label": "Email placeholder",
+                    "default": "Enter your email"
+                },
+                {
+                    "id": "button_text",
+                    "type": "text",
+                    "label": "Button text",
+                    "default": "Subscribe"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Custom Footer",
+            "blocks": [
+                {
+                    "type": "menu",
+                    "settings": {
+                        "linklist": "footer"
+                    }
+                },
+                {
+                    "type": "newsletter"
+                }
+            ]
+        }
+    ]
+}
+{% endschema %}
